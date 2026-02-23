@@ -1,0 +1,142 @@
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== Root Variables (Professional Structure) ===== */
+:root {
+  --primary-bg: linear-gradient(135deg, #1a002b, #2e004f, #0f001a);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --accent-gold: #d4af37;
+  --accent-light-gold: #f5d77a;
+  --text-primary: #ffffff;
+  --text-secondary: #d8cfff;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --transition-smooth: all 0.35s ease-in-out;
+}
+
+/* ===== Global Styling ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--primary-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== Main Container ===== */
+div {
+  width: 100%;
+  max-width: 1200px;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+/* ===== Heading Style ===== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Elegant underline effect */
+h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 15px auto 0;
+  background: var(--accent-light-gold);
+  border-radius: 2px;
+}
+
+/* ===== Loading / Paragraph Text ===== */
+p {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+/* ===== Product Grid ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 10px;
+}
+
+/* ===== Product Card ===== */
+.product-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 18px;
+  padding: 25px 20px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gold glow on hover */
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+}
+
+/* ===== Product Title ===== */
+.product-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-light-gold);
+  margin-bottom: 12px;
+}
+
+/* ===== Product Price ===== */
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  letter-spacing: 0.5px;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .product-card {
+    padding: 20px 15px;
+  }
+}
